@@ -1,0 +1,118 @@
+/* Emberfall Vale — HUD and page styling. Same wood-and-ember palette as the world. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body { width: 100%; height: 100%; overflow: hidden; background: #10160f; }
+
+body {
+  font-family: "Trebuchet MS", "Segoe UI", Verdana, sans-serif;
+  color: #f3e6c8;
+}
+
+#stage { position: relative; width: 100vw; height: 100vh; }
+#game { display: block; width: 100vw; height: 100vh; }
+
+.hud-panel {
+  position: absolute;
+  background: rgba(20, 26, 18, 0.82);
+  border: 2px solid #6b4f2a;
+  border-radius: 10px;
+  padding: 10px 12px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+}
+
+#hud-top-left { top: 12px; left: 12px; width: 300px; }
+.bar-row { display: flex; align-items: center; gap: 8px; margin: 4px 0; }
+.bar-label { width: 62px; font-size: 12px; letter-spacing: 1px; color: #e8c87a; font-weight: bold; }
+.bar { flex: 1; height: 14px; background: #2a2419; border: 1px solid #6b4f2a; border-radius: 7px; overflow: hidden; }
+.fill { height: 100%; transition: width 0.25s ease; }
+.fill.health { background: linear-gradient(#ff7a5c, #c22e1f); width: 100%; }
+.fill.hunger { background: linear-gradient(#ffc46b, #d98a1f); width: 100%; }
+.fill.warmth { background: linear-gradient(#8fd0ff, #3a7bd5); width: 100%; }
+.bar-num { width: 42px; text-align: right; font-size: 13px; font-weight: bold; }
+
+#hud-top-center { top: 12px; left: 50%; transform: translateX(-50%); text-align: center; min-width: 190px; }
+#day-label { font-size: 20px; font-weight: bold; letter-spacing: 2px; color: #ffe9a8; }
+#clock-dial {
+  position: relative; width: 150px; height: 12px; margin: 6px auto 4px;
+  background: linear-gradient(90deg, #ffd76b 0%, #ffb347 35%, #2c3e6b 60%, #101a33 100%);
+  border: 1px solid #6b4f2a; border-radius: 6px;
+}
+#sun-marker, #moon-marker {
+  position: absolute; top: -9px; font-size: 17px; line-height: 1;
+  transform: translateX(-50%); text-shadow: 0 0 6px rgba(255, 220, 120, 0.9);
+}
+#moon-marker { text-shadow: 0 0 6px rgba(180, 200, 255, 0.9); }
+#time-label { font-size: 13px; color: #d8c49a; }
+
+#hud-top-right { top: 12px; right: 12px; text-align: right; font-size: 13px; line-height: 1.6; }
+#weather-label { color: #a8c8e8; font-weight: bold; }
+#score-label { color: #e8c87a; }
+
+#craft-panel { top: 108px; right: 12px; width: 218px; }
+.panel-title { font-size: 13px; letter-spacing: 1px; color: #e8c87a; font-weight: bold; margin-bottom: 6px; }
+.craft-btn {
+  display: block; width: 100%; text-align: left; margin: 4px 0; padding: 6px 8px;
+  background: #3a2c17; color: #f3e6c8; border: 1px solid #6b4f2a; border-radius: 6px;
+  font-family: inherit; font-size: 13px; font-weight: bold; cursor: pointer;
+}
+.craft-btn:hover:not(:disabled) { background: #54401f; }
+.craft-btn:disabled { opacity: 0.45; cursor: default; }
+.craft-btn.armed { background: #7a4a12; border-color: #ffb347; }
+.craft-btn .cost { display: block; font-size: 11px; font-weight: normal; color: #cbb27f; }
+.craft-btn .key { float: right; color: #e8c87a; font-size: 11px; }
+#craft-hint { font-size: 11px; color: #b09a6a; margin-top: 6px; line-height: 1.4; }
+
+#log {
+  left: 12px; bottom: 86px; width: 300px; min-height: 62px;
+  font-size: 12px; line-height: 1.55; color: #d8c49a;
+}
+#log div { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#log div:last-child { color: #ffe9a8; }
+
+#inventory {
+  left: 50%; bottom: 12px; transform: translateX(-50%);
+  display: flex; gap: 8px; padding: 8px 10px;
+}
+.inv-slot {
+  width: 74px; text-align: center; background: #2a2419; border: 2px solid #6b4f2a;
+  border-radius: 8px; padding: 5px 2px 4px; cursor: pointer;
+}
+.inv-slot.selected { border-color: #ffb347; background: #4a3413; }
+.inv-slot .inv-icon { font-size: 20px; line-height: 1.1; }
+.inv-slot .inv-name { font-size: 11px; color: #e8c87a; }
+.inv-slot .inv-count { font-size: 15px; font-weight: bold; }
+
+#hint-bar {
+  position: absolute; left: 50%; bottom: 78px; transform: translateX(-50%);
+  font-size: 12px; color: #e8d9ae; background: rgba(20, 26, 18, 0.7);
+  padding: 4px 12px; border-radius: 12px; white-space: nowrap;
+}
+
+#placement-banner {
+  position: absolute; top: 64px; left: 50%; transform: translateX(-50%);
+  background: rgba(122, 74, 18, 0.92); border: 2px solid #ffb347; border-radius: 8px;
+  padding: 6px 14px; font-size: 14px; font-weight: bold;
+}
+
+#game-over {
+  position: absolute; inset: 0; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 14px;
+  background: rgba(10, 8, 6, 0.72); z-index: 10;
+}
+.over-title { font-size: 34px; font-weight: bold; color: #ff9a6b; letter-spacing: 1px; }
+#over-text { font-size: 17px; color: #f3e6c8; }
+#restart-btn {
+  padding: 10px 22px; font-size: 16px; font-family: inherit; font-weight: bold;
+  background: #7a4a12; color: #ffe9a8; border: 2px solid #ffb347; border-radius: 8px; cursor: pointer;
+}
+
+#title-card {
+  position: absolute; left: 50%; bottom: 150px; transform: translateX(-50%);
+  text-align: center; pointer-events: none;
+  transition: opacity 1.2s ease; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+}
+#title-card.faded { opacity: 0; }
+.game-title { font-size: 44px; font-weight: bold; letter-spacing: 6px; color: #ffe9a8; }
+.game-sub { font-size: 15px; color: #e8c87a; margin-top: 4px; }
+
+.hidden { display: none !important; }

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberfall Vale — a survival game</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" width="1280" height="800"></canvas>
+
+  <div id="hud-top-left" class="hud-panel">
+    <div class="bar-row"><span class="bar-label">HEALTH</span>
+      <div class="bar"><div id="health-fill" class="fill health"></div></div>
+      <span id="health-num" class="bar-num">100</span></div>
+    <div class="bar-row"><span class="bar-label">HUNGER</span>
+      <div class="bar"><div id="hunger-fill" class="fill hunger"></div></div>
+      <span id="hunger-num" class="bar-num">100</span></div>
+    <div id="warmth-row" class="bar-row"><span class="bar-label">WARMTH</span>
+      <div class="bar"><div id="warmth-fill" class="fill warmth"></div></div>
+      <span id="warmth-num" class="bar-num">warm</span></div>
+  </div>
+
+  <div id="hud-top-center" class="hud-panel">
+    <div id="day-label">DAY 1</div>
+    <div id="clock-dial"><div id="sun-marker">&#9788;</div><div id="moon-marker">&#9789;</div></div>
+    <div id="time-label">Morning</div>
+  </div>
+
+  <div id="hud-top-right" class="hud-panel">
+    <div id="weather-label">Clear skies</div>
+    <div id="score-label">Wolves driven off: 0</div>
+  </div>
+
+  <div id="craft-panel" class="hud-panel">
+    <div class="panel-title">CRAFT &amp; BUILD</div>
+    <button id="craft-campfire" class="craft-btn">Campfire <span class="cost">5 wood + 3 stone</span><span class="key">[1]</span></button>
+    <button id="craft-wall" class="craft-btn">Palisade wall <span class="cost">4 wood</span><span class="key">[2]</span></button>
+    <button id="craft-spear" class="craft-btn">Spear <span class="cost">3 wood + 2 stone</span><span class="key">[3]</span></button>
+    <button id="craft-torch" class="craft-btn">Torch <span class="cost">2 wood + 1 fibre</span><span class="key">[4]</span></button>
+    <button id="craft-cook" class="craft-btn">Cook meat <span class="cost">1 raw meat, near fire</span><span class="key">[5]</span></button>
+    <div id="craft-hint">Click a recipe, then click the ground to place it.</div>
+  </div>
+
+  <div id="log" class="hud-panel"></div>
+
+  <div id="inventory" class="hud-panel"></div>
+
+  <div id="hint-bar">WASD move &middot; Click to gather / fight &middot; E eat berry &middot; Q torch &middot; 1-5 craft &middot; P pause</div>
+
+  <div id="placement-banner" class="hidden">Placing: <span id="placement-name"></span> — click the ground, right-click to cancel</div>
+
+  <div id="game-over" class="hidden">
+    <div class="over-title">The vale claims another wanderer</div>
+    <div id="over-text">You survived 1 day.</div>
+    <button id="restart-btn">Wander again [R]</button>
+  </div>
+
+  <div id="title-card">
+    <div class="game-title">EMBERFALL VALE</div>
+    <div class="game-sub">Gather by day. Build by dusk. Survive the night.</div>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
